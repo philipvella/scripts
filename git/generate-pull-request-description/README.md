@@ -26,6 +26,9 @@ presses. The current branch comes from the selected repository's checkout, not
 the directory you launched the script from. With a detached HEAD, you must type
 a branch.
 
+Generated descriptions use a Markdown heading linked to the Jira issue key
+from the branch name, followed by the checklist summary.
+
 Piped input, missing `questionary`, or `TERM=dumb` fall back to plain numbered
 prompts. After pulling this change, rerun `./setup.sh` to install `questionary`.
 

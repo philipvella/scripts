@@ -1,5 +1,6 @@
 import sys
 import os
+from urllib.parse import quote
 from openai import OpenAI, APIStatusError, AuthenticationError, BadRequestError, RateLimitError
 
 # The shell script passes the key as the first argument and ticket as the second
@@ -48,7 +49,10 @@ def generate_description(diff_text):
             model=model,
             messages=[{"role": "user", "content": prompt}]
         )
-        print(response.choices[0].message.content)
+        description = response.choices[0].message.content
+        title, separator, body = description.partition("\n")
+        ticket_url = f"https://kingmakers.atlassian.net/browse/{quote(ticket.upper(), safe='-')}"
+        print(f"# [{title}]({ticket_url})" + (separator + body if separator else ""))
     except APIStatusError as e:
         code = _error_code_from_exception(e)
         if code == "model_not_found":

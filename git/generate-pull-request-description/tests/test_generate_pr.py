@@ -28,24 +28,29 @@ class GenerateDescriptionErrorTests(unittest.TestCase):
             "+timeout = 30\n"
         )
         description = (
-            "chore(PAY-1234): increase checkout timeout\n"
+            "chore(mlit-7): enhance market configuration\n"
             "- [x] Allow more time for checkout requests"
         )
         response = Mock(choices=[Mock(message=Mock(content=description))])
         stdout = io.StringIO()
-        with patch.object(self.module, "ticket", "PAY-1234"), \
+        with patch.object(self.module, "ticket", "mlit-7"), \
                 patch.object(self.module.client.chat.completions, "create", return_value=response) as create, \
                 contextlib.redirect_stdout(stdout):
             self.module.generate_description(diff)
 
         prompt = create.call_args.kwargs["messages"][0]["content"]
-        self.assertIn("PR title starting with 'chore(PAY-1234): '", prompt)
+        self.assertIn("PR title starting with 'chore(mlit-7): '", prompt)
         self.assertIn("summary you generate from the actual diff", prompt)
         self.assertIn("not a placeholder", prompt)
-        self.assertNotIn("chore(PAY-1234): DYNAMIC SUMMARY", prompt)
+        self.assertNotIn("chore(mlit-7): DYNAMIC SUMMARY", prompt)
         self.assertIn("'- [x] '", prompt)
         self.assertTrue(prompt.endswith(diff))
-        self.assertEqual(stdout.getvalue(), description + "\n")
+        self.assertEqual(
+            stdout.getvalue(),
+            "# [chore(mlit-7): enhance market configuration]"
+            "(https://kingmakers.atlassian.net/browse/MLIT-7)\n"
+            "- [x] Allow more time for checkout requests\n",
+        )
 
     def test_api_errors_include_diagnostics_and_recovery_guidance(self):
         cases = [
