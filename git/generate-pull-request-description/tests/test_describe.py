@@ -105,13 +105,15 @@ class DescribeTests(unittest.TestCase):
     def test_add_and_choose_another_repo(self):
         self.save_first_repo()
         second = self.make_repo("second")
+        os.utime(self.repo, (1, 1))
+        os.utime(second, (2, 2))
         result = self.run_script(input=f"0\n{second}\nmain\nchore/A20-195\n")
         self.assert_generated(result, repo=second)
         self.assertEqual(
             json.loads(self.config.read_text()), {str(self.repo): "main", str(second): "main"}
         )
         self.assert_generated(
-            self.run_script(input="2\nchore/A20-195\n"), repo=second
+            self.run_script(input="1\nchore/A20-195\n"), repo=second
         )
 
     def run_terminal_menu(self, keys):

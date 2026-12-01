@@ -24,7 +24,8 @@ style of interactive CLI used by tools such as `npm init` and Yeoman:
 The repository and base are saved locally, so later runs need only two Enter
 presses. The current branch comes from the selected repository's checkout, not
 the directory you launched the script from. With a detached HEAD, you must type
-a branch.
+a branch. Saved repositories are ordered by their folder's last-modified time,
+newest first; the order is refreshed each time the menu opens.
 
 Generated descriptions use a Markdown heading linked to the Jira issue key
 from the branch name, followed by the checklist summary.

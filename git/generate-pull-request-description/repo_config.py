@@ -206,7 +206,13 @@ def prompt_repo_path():
 
 
 def choose_repo(repos):
-    entries = list(repos)
+    def modified_at(path):
+        try:
+            return Path(path).stat().st_mtime
+        except OSError:
+            return float("-inf")
+
+    entries = sorted(repos, key=modified_at, reverse=True)
     if interactive():
         width = max(len(path) for path in entries)
         choices = [
