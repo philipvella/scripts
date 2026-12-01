@@ -182,6 +182,8 @@ class DescribeTests(unittest.TestCase):
     def test_terminal_arrows_select_repo_and_enter_uses_current_branch(self):
         self.save_first_repo()
         second = self.make_repo("second")
+        os.utime(self.repo, (2, 2))
+        os.utime(second, (1, 1))
         self.assert_generated(self.run_script(
             "--repo", second, "--base", "main", "--branch", "chore/A20-195"
         ), repo=second)
